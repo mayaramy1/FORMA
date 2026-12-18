@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5eee7">
+<title>FORMA — Ideas Take Shape</title>
+<meta name="description" content="FORMA — creative objects made through 3D printing.">
+<style>
+:root{--bg:#f5eee7;--ink:#211e1b;--muted:#766e66;--line:#d9cec3;--clay:#bd8061;--cream:#fffaf5;--dark:#211e1b;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}a{color:inherit;text-decoration:none}
+.announce{background:#211e1b;color:#f7eee5;text-align:center;padding:9px 15px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+header{height:78px;padding:0 4.5vw;display:flex;align-items:center;justify-content:space-between;background:#f8f2ec;position:sticky;top:0;z-index:9;border-bottom:1px solid #e8ded5}
+.brand{display:flex;align-items:center;gap:11px;font-size:25px;letter-spacing:.17em;font-weight:600}.brand-mark{width:30px;height:30px;border:2px solid var(--ink);transform:rotate(30deg);position:relative}.brand-mark:after{content:"";position:absolute;inset:5px;border:1px solid var(--ink);transform:rotate(30deg)}
+nav{display:flex;gap:35px;align-items:center}nav a{font-size:12px}nav a:hover{color:var(--clay)}.nav-cta,.btn{background:var(--ink);color:#fff;padding:13px 20px;border-radius:30px;display:inline-block;font-size:12px;transition:.2s}.nav-cta:hover,.btn:hover{background:var(--clay)}
+.menu{display:none;background:none;border:0;font-size:24px}
+.hero{min-height:500px;display:grid;grid-template-columns:1fr 1.1fr;background:#e9d8c9;overflow:hidden}
+.hero-copy{padding:82px 7vw;align-self:center;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}.eyebrow:after{content:"";display:inline-block;width:55px;height:1px;background:currentColor;margin:0 0 3px 15px}
+h1{font-size:clamp(52px,7vw,91px);line-height:.98;letter-spacing:-.06em;margin:28px 0 17px;font-weight:600}.hero-copy p{font-size:17px;margin:0 0 32px;letter-spacing:.02em}.hero-image{background:linear-gradient(90deg,#e9d8c9 0%,transparent 20%),url('assets/hero-printer.jpg') center/cover no-repeat;min-height:500px}
+.section{padding:65px 4.5vw}.section-title{text-align:center;display:flex;align-items:center;gap:25px;margin-bottom:34px}.section-title:before,.section-title:after{content:"";height:1px;background:var(--line);flex:1}.section-title h2{font-size:26px;margin:0;font-weight:600}
+.products{
+  display:grid;
+  grid-template-columns:minmax(0,380px);
+  justify-content:center;
+  gap:17px;
+}.card{min-width:0}.product-image{height:225px;overflow:hidden;border-radius:12px;background:#e7dcd1}.product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.card:hover .product-image img{transform:scale(1.045)}.product-meta{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:12px 2px 8px}.product-meta h3{font-size:15px;font-weight:500;margin:0 0 5px}.product-meta p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.price{font-size:13px;white-space:nowrap;font-weight:600}.enquire{display:block;text-align:center;border:1px solid var(--line);border-radius:25px;padding:10px;font-size:11px;margin-top:4px}.enquire:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.about{background:#e8d5c5;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:35px;padding:58px 4.5vw}.about h2{font-size:36px;line-height:1.1;margin:16px 0}.about p{font-size:14px;line-height:1.8;color:#5f554d}.about-visual{height:230px;overflow:hidden;border-radius:12px}.about-visual img{width:100%;height:100%;object-fit:cover}.features{display:grid;gap:20px}.feature{display:flex;gap:13px;align-items:center;font-size:13px}.feature-icon{font-size:23px;width:30px;text-align:center}
+.custom{padding:70px 7vw;text-align:center}.custom h2{font-family:var(--serif);font-size:clamp(35px,5vw,58px);font-weight:400;margin:15px 0}.custom p{max-width:550px;margin:0 auto 25px;color:var(--muted);font-size:14px;line-height:1.8}
+footer{background:var(--dark);color:#f5eee7;padding:27px 4.5vw;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:12px}.footer-brand{font-size:22px;letter-spacing:.16em}.social{display:flex;gap:20px}.tiny{font-size:10px;color:#bdb1a7}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-copy{padding:65px 7vw 35px}.hero-image{min-height:320px;background-position:center}.products{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr 1fr}.about-visual{grid-column:1/-1;grid-row:2}.features{gap:13px}}
+@media(max-width:560px){header{height:68px}.menu{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#f8f2ec;padding:22px 7vw;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.hero-copy{padding-top:52px}.hero-image{min-height:250px}.section{padding:48px 5vw}.products{gap:12px}.product-image{height:170px}.product-meta{display:block}.price{display:block;margin-top:7px}.about{grid-template-columns:1fr;padding:45px 7vw}.about-visual{grid-column:auto;grid-row:auto}.features{grid-template-columns:1fr 1fr}.feature{font-size:11px}footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="announce">DESIGNED WITH INTENTION · MADE THROUGH 3D PRINTING</div>
+<header>
+  <a class="brand" href="#home"><span class="brand-mark"></span>FORMA</a>
+  <button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <nav>
+    <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="nav-cta" href="#shop">Explore products</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">3D Printing Studio</div>
+    <h1>Ideas<br>Take Shape.</h1>
+    <p>Innovative. Custom. 3D Printed.</p>
+    <a class="btn" href="#shop">Explore Our Collection&nbsp; →</a>
+  </div>
+  <div class="hero-image" role="img" aria-label="3D printer creating a sculptural printed vase"></div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-title"><h2>Our Products</h2></div>
+ <div class="products">
+  <article class="card">
+    <div class="product-image">
+      <img src="assets/forma-mic.jpg" alt="FORMA custom 3D printed microphone">
+    </div>
+
+    <div class="product-meta">
+      <div>
+        <h3>FORMA Custom Microphone</h3>
+        <p>A personalised 3D-printed microphone cover, designed to make your mic stand out.</p>
+      </div>
+      <span class="price">Ask for price</span>
+    </div>
+
+    <a class="enquire" href="#contact">Enquire about this product</a>
+  </article>
+</div>
+</section>
+
+<section class="about" id="about">
+  <div><div class="eyebrow">About FORMA</div><h2>Digital ideas.<br>Real objects.</h2><p>We turn digital ideas into real objects using the possibilities of 3D printing. From useful everyday pieces to custom creations, every form starts with an idea.</p><a class="btn" href="#contact">Talk to us&nbsp; →</a></div>
+  <div class="about-visual"><img src="assets/3d-forms.jpg" alt="Sculptural 3D printed geometric objects"></div>
+  <div class="features"><div class="feature"><span class="feature-icon">◇</span>Custom designs</div><div class="feature"><span class="feature-icon">✧</span>Distinctive forms</div><div class="feature"><span class="feature-icon">⌁</span>Made with precision</div><div class="feature"><span class="feature-icon">♡</span>Made with passion</div></div>
+</section>
+
+<section class="custom" id="contact">
+  <div class="eyebrow">Have an idea?</div><h2>Let's make it real.</h2>
+  <p>Looking for a different colour, a personalised gift, or a custom 3D-printed design? Get in touch and tell us what you have in mind.</p>
+  <a class="btn" href="mailto:hello@forma.example?subject=FORMA%20custom%20request">Contact FORMA&nbsp; →</a>
+  <p class="tiny" style="margin-top:18px">Replace this placeholder email with your chosen business contact before publishing.</p>
+</section>
+</main>
+<footer><a class="footer-brand" href="#home">FORMA</a><span>Ideas Take Shape.</span><div class="social"><a href="#contact">Instagram</a><a href="#contact">WhatsApp</a><a href="#contact">Contact</a></div></footer>
+<script>
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body></html>
