@@ -20,9 +20,9 @@ h1{font-size:clamp(52px,7vw,91px);line-height:.98;letter-spacing:-.06em;margin:2
 .section{padding:65px 4.5vw}.section-title{text-align:center;display:flex;align-items:center;gap:25px;margin-bottom:34px}.section-title:before,.section-title:after{content:"";height:1px;background:var(--line);flex:1}.section-title h2{font-size:26px;margin:0;font-weight:600}
 .products{
   display:grid;
-  grid-template-columns:minmax(0,380px);
+  grid-template-columns: repeat(2, minmax(0, 380px));
   justify-content:center;
-  gap:17px;
+  gap:25px;
 }.card{min-width:0}.product-image{
   width:100%;
   aspect-ratio:1 / 1;
@@ -72,32 +72,83 @@ footer{background:var(--dark);color:#f5eee7;padding:27px 4.5vw;display:flex;alig
   </div>
 
   <div class="products">
+
+    <!-- Product 1: Microphone -->
     <article class="card">
-
       <div class="product-image">
-        <img
-          src="assets/forma-mic.jpg"
-          alt="Small customized FORMA microphone"
-        >
+        <img src="assets/forma-mic.jpg"
+             alt="Custom FORMA Microphone">
       </div>
-
       <div class="product-meta">
         <div>
-          <h3>Small Customized Mic</h3>
-          <p>
-            A personalized microphone featuring a custom FORMA design.
-            Make it yours with your preferred name, logo, or style.
-          </p>
+          <h3>Custom 3D Mic Holder</h3>
+          <p>Personalized microphone holders with
+          unique shapes, colors and designs.</p>
         </div>
-
         <span class="price">Ask for price</span>
       </div>
-
       <a class="enquire" href="#contact">
         Enquire about this product
       </a>
-
     </article>
+
+    <!-- Product 2: Helmet -->
+    <article class="card">
+      <div class="product-image">
+        <img src="assets/Doom-helmet.jpeg"
+             alt="3D Printed Silver Helmet">
+      </div>
+      <div class="product-meta">
+        <div>
+          <h3>3D Printed Helmet</h3>
+          <p>Detailed 3D printed helmet with
+          a unique futuristic design.</p>
+        </div>
+        <span class="price">Ask for price</span>
+      </div>
+      <a class="enquire" href="#contact">
+        Enquire about this product
+      </a>
+    </article>
+
+    <!-- Product 3: Santa Hat -->
+    <article class="card">
+      <div class="product-image">
+        <img src="assets/Christmas-hat.jpeg"
+             alt="3D Printed Christmas Hat">
+      </div>
+      <div class="product-meta">
+        <div>
+          <h3>Christmas Slinky Hat</h3>
+          <p>A fun 3D printed Christmas decoration
+          with a flexible spiral design.</p>
+        </div>
+        <span class="price">Ask for price</span>
+      </div>
+      <a class="enquire" href="#contact">
+        Enquire about this product
+      </a>
+    </article>
+
+    <!-- Product 4: Christmas Decor -->
+    <article class="card">
+      <div class="product-image">
+        <img src="assets/Christmas-decor.jpeg"
+             alt="3D Printed Christmas Decorations">
+      </div>
+      <div class="product-meta">
+        <div>
+          <h3>Christmas Table Decor</h3>
+          <p>Creative 3D printed Christmas trees
+          and festive decorations.</p>
+        </div>
+        <span class="price">Ask for price</span>
+      </div>
+      <a class="enquire" href="#contact">
+        Enquire about this product
+      </a>
+    </article>
+
   </div>
 </section>
 
